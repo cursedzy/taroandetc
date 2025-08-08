@@ -6,25 +6,31 @@
         <div class="contact-info">
           <div class="contact-item">
             <h4>Телефон</h4>
-            <p>+7 (999) 123-45-67</p>
+            <p>{{ contactInfo.phone }}</p>
           </div>
           <div class="contact-item">
             <h4>Email</h4>
-            <p>info@tarot-spirit.ru</p>
+            <p>{{ contactInfo.email }}</p>
           </div>
           <div class="contact-item">
             <h4>Telegram</h4>
-            <a href="https://t.me/taroandetc" target="_blank" class="telegram-link">
-              @taroandetc
+            <a :href="contactInfo.telegramUrl" target="_blank" class="telegram-link">
+              {{ contactInfo.telegram }}
             </a>
           </div>
           <div class="contact-item">
-            <h4>Социальные сети</h4>
-            <div class="social-links">
-              <a href="https://t.me/taroandetc" target="_blank" class="social-link">Telegram</a>
-              <a href="#" class="social-link">Instagram</a>
-              <a href="#" class="social-link">VK</a>
-            </div>
+            <h4>Режим работы</h4>
+            <p>{{ contactInfo.workingHours }}</p>
+          </div>
+          <div class="contact-item">
+            <h4>Время ответа</h4>
+            <p>{{ contactInfo.responseTime }}</p>
+          </div>
+          <div class="contact-item">
+            <h4>Форматы консультаций</h4>
+            <ul class="consultation-types">
+              <li v-for="type in contactInfo.consultationTypes" :key="type">{{ type }}</li>
+            </ul>
           </div>
         </div>
         
@@ -73,10 +79,13 @@
 </template>
 
 <script>
+import { contactData } from '../data/contact.js'
+
 export default {
   name: 'ContactsSection',
   data() {
     return {
+      contactInfo: contactData,
       form: {
         name: '',
         email: '',
@@ -90,7 +99,7 @@ export default {
       // Redirect to Telegram instead of form submission
       const message = `Здравствуйте! Меня зовут ${this.form.name}. ${this.form.message || 'Хочу записаться на консультацию.'}`
       const encodedMessage = encodeURIComponent(message)
-      window.open(`https://t.me/taroandetc?text=${encodedMessage}`, '_blank')
+      window.open(`${this.contactInfo.telegramUrl}?text=${encodedMessage}`, '_blank')
       this.resetForm()
     },
     resetForm() {

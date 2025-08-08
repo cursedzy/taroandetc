@@ -2,17 +2,15 @@
   <header class="header">
     <div class="container">
       <div class="logo">
-        <h1>ТАРО</h1>
-        <span>&etc</span>
+        <h1>taro</h1>
+        <span>&etc.</span>
       </div>
       
       <nav class="nav" :class="{ 'nav-open': isMenuOpen }">
         <ul class="nav-list">
           <li><router-link to="/" @click="closeMenu">Главная</router-link></li>
           <li><router-link to="/about" @click="closeMenu">Обо мне</router-link></li>
-          <li><router-link to="/readings" @click="closeMenu">Расклады</router-link></li>
           <li><router-link to="/courses" @click="closeMenu">Курсы</router-link></li>
-          <li><router-link to="/blog" @click="closeMenu">Блог</router-link></li>
           <li><router-link to="/contact" @click="closeMenu">Контакты</router-link></li>
         </ul>
       </nav>
@@ -69,7 +67,7 @@ export default {
 .logo h1 {
   font-size: 24px;
   font-weight: bold;
-  color: rgb(31, 20, 22);
+  color: #d32f2f;
   margin: 0;
 }
 
@@ -96,7 +94,7 @@ export default {
 
 .nav-list a:hover,
 .nav-list a.router-link-active {
-  color: rgb(31, 20, 22);
+  color: #d32f2f;
 }
 
 .nav-list a.router-link-active::after {
@@ -106,7 +104,7 @@ export default {
   left: 0;
   right: 0;
   height: 2px;
-  background: rgb(31, 20, 22);
+  background: #d32f2f;
 }
 
 .menu-toggle {

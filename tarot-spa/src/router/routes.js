@@ -1,13 +1,9 @@
 // Lazy loading components for better performance
-const Home = () => import("../views/Home.vue")
-const About = () => import("../views/About.vue")
-const Readings = () => import("../views/Readings.vue")
-const ReadingDetail = () => import("../views/ReadingDetail.vue")
-const Courses = () => import("../views/Courses.vue")
+const Home = () => import("../views/HomePage.vue")
+const About = () => import("../views/AboutPage.vue")
+const Courses = () => import("../views/CoursesPage.vue")
 const CourseDetail = () => import("../views/CourseDetail.vue")
-const Contact = () => import("../views/Contact.vue")
-const Blog = () => import("../views/Blog.vue")
-const BlogPost = () => import("../views/BlogPost.vue")
+const Contact = () => import("../views/ContactPage.vue")
 const NotFound = () => import("../views/NotFound.vue")
 
 const routes = [
@@ -17,7 +13,7 @@ const routes = [
     component: Home,
     meta: {
       title: "Главная",
-      description: "Профессиональные расклады Таро и обучение искусству гадания",
+      description: "Профессиональные курсы Таро и консультации",
     },
   },
   {
@@ -27,25 +23,6 @@ const routes = [
     meta: {
       title: "Обо мне",
       description: "Узнайте больше о моем пути в мире Таро",
-    },
-  },
-  {
-    path: "/readings",
-    name: "Readings",
-    component: Readings,
-    meta: {
-      title: "Расклады",
-      description: "Выберите подходящий расклад для ваших вопросов",
-    },
-  },
-  {
-    path: "/readings/:id",
-    name: "ReadingDetail",
-    component: ReadingDetail,
-    props: true,
-    meta: {
-      title: "Детали расклада",
-      description: "Подробная информация о раскладе",
     },
   },
   {
@@ -76,33 +53,10 @@ const routes = [
       description: "Свяжитесь со мной для консультации",
     },
   },
-  {
-    path: "/blog",
-    name: "Blog",
-    component: Blog,
-    meta: {
-      title: "Блог",
-      description: "Статьи и материалы о Таро",
-    },
-  },
-  {
-    path: "/blog/:slug",
-    name: "BlogPost",
-    component: BlogPost,
-    props: true,
-    meta: {
-      title: "Статья",
-      description: "Читайте интересные материалы о Таро",
-    },
-  },
   // Redirect old paths
   {
     path: "/about-me",
     redirect: "/about",
-  },
-  {
-    path: "/tarot-readings",
-    redirect: "/readings",
   },
   {
     path: "/tarot-courses",

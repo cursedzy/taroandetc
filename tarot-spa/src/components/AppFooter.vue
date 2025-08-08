@@ -4,8 +4,8 @@
       <div class="footer-content">
         <div class="footer-section">
           <div class="logo">
-            <h3>TAROT&ETC</h3>
-            <p>Откройте тайны будущего</p>
+            <h3>taro&etc.</h3>
+            <p>кубанский генератор рандомных ответов, маг, чародей, конспиролог, таролог</p>
           </div>
         </div>
         
@@ -14,15 +14,15 @@
           <ul>
             <li><router-link to="/">Главная</router-link></li>
             <li><router-link to="/about">Обо мне</router-link></li>
-            <li><router-link to="/readings">Расклады</router-link></li>
             <li><router-link to="/courses">Курсы</router-link></li>
+            <li><router-link to="/contact">Контакты</router-link></li>
           </ul>
         </div>
         
         <div class="footer-section">
           <h4>Контакты</h4>
-          <p>+7 (999) 123-45-67</p>
-          <p>info@tarot-spirit.ru</p>
+          <p>+79253694105</p>
+          <p>info@taroandetc.ru</p>
         </div>
         
         <div class="footer-section">
@@ -36,7 +36,7 @@
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; 2025 tarot&etc. Все права защищены.</p>
+        <p>&copy; 2024 taro&etc. Все права защищены.</p>
       </div>
     </div>
   </footer>

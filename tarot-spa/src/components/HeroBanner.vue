@@ -5,7 +5,7 @@
         <!-- Desktop 3-card layout -->
         <div class="desktop-carousel" v-if="!isMobile">
           <div 
-            v-for="(reading, index) in readings" 
+            v-for="(course, index) in courses" 
             :key="index"
             class="carousel-card"
             :class="{
@@ -33,28 +33,28 @@
               <!-- Card Front -->
               <div class="card-front">
                 <div class="card-header">
-                  <h3>{{ reading.title }}</h3>
-                  <div class="price-tag">{{ reading.price }} ₽</div>
+                  <h3>{{ course.title }}</h3>
+                  <div class="price-tag">{{ course.price.toLocaleString() }} ₽</div>
                 </div>
                 
                 <div class="card-image">
-                  <img :src="reading.image" :alt="reading.title" />
+                  <img :src="course.image" :alt="course.title" />
                   <div class="card-overlay">
-                    <div class="card-symbol">🔮</div>
+                    <div class="card-symbol">📚</div>
                   </div>
                 </div>
                 
                 <div class="card-content">
-                  <p class="card-description">{{ reading.shortDescription }}</p>
+                  <p class="card-description">{{ course.shortDescription }}</p>
                   <div class="card-details">
-                    <span class="duration">{{ reading.duration }}</span>
-                    <span class="type">{{ reading.type }}</span>
+                    <span class="duration">{{ course.duration }}</span>
+                    <span class="type">{{ course.level }}</span>
                   </div>
                 </div>
                 
                 <div class="card-footer">
-                  <button class="select-reading-btn" @click.stop="selectReading(reading)">
-                    Выбрать расклад
+                  <button class="select-reading-btn" @click.stop="selectCourse(course)">
+                    Записаться на курс
                   </button>
                 </div>
               </div>
@@ -66,34 +66,34 @@
         <div class="mobile-carousel" v-else>
           <div 
             class="carousel-slide" 
-            v-for="(reading, index) in readings" 
+            v-for="(course, index) in courses" 
             :key="index"
             :class="{ active: currentSlide === index }"
           >
             <div class="tarot-card-mobile">
               <div class="card-header">
-                <h3>{{ reading.title }}</h3>
-                <div class="price-tag">{{ reading.price }} ₽</div>
+                <h3>{{ course.title }}</h3>
+                <div class="price-tag">{{ course.price.toLocaleString() }} ₽</div>
               </div>
               
               <div class="card-image">
-                <img :src="reading.image" :alt="reading.title" />
+                <img :src="course.image" :alt="course.title" />
                 <div class="card-overlay">
-                  <div class="card-symbol">🔮</div>
+                  <div class="card-symbol">📚</div>
                 </div>
               </div>
               
               <div class="card-content">
-                <p class="card-description">{{ reading.shortDescription }}</p>
+                <p class="card-description">{{ course.shortDescription }}</p>
                 <div class="card-details">
-                  <span class="duration">{{ reading.duration }}</span>
-                  <span class="type">{{ reading.type }}</span>
+                  <span class="duration">{{ course.duration }}</span>
+                  <span class="type">{{ course.level }}</span>
                 </div>
               </div>
               
               <div class="card-footer">
-                <button class="select-reading-btn" @click="selectReading(reading)">
-                  Выбрать расклад
+                <button class="select-reading-btn" @click="selectCourse(course)">
+                  Записаться на курс
                 </button>
               </div>
             </div>
@@ -105,26 +105,26 @@
         <button 
           class="control-btn prev" 
           @click="prevSlide"
-          aria-label="Предыдущий расклад"
+          aria-label="Предыдущий курс"
         >
           ‹
         </button>
         
         <div class="dots-container">
           <button 
-            v-for="(reading, index) in readings" 
+            v-for="(course, index) in courses" 
             :key="index"
             @click="goToSlide(index)"
             :class="{ active: currentSlide === index }"
             class="dot"
-            :aria-label="`Перейти к раскладу ${reading.title}`"
+            :aria-label="`Перейти к курсу ${course.title}`"
           ></button>
         </div>
         
         <button 
           class="control-btn next" 
           @click="nextSlide"
-          aria-label="Следующий расклад"
+          aria-label="Следующий курс"
         >
           ›
         </button>
@@ -134,6 +134,8 @@
 </template>
 
 <script>
+import { coursesData } from '../data/courses.js'
+
 export default {
   name: 'HeroBanner',
   data() {
@@ -141,53 +143,7 @@ export default {
       currentSlide: 0,
       autoSlideInterval: null,
       isMobile: false,
-      readings: [
-        {
-          id: 1,
-          title: 'Расклад на Любовь',
-          shortDescription: 'Узнайте о ваших отношениях, совместимости с партнером и перспективах развития романа',
-          image: '/placeholder.svg?height=300&width=200',
-          price: 3000,
-          duration: '45 мин',
-          type: 'Отношения'
-        },
-        {
-          id: 2,
-          title: 'Карьерный Расклад',
-          shortDescription: 'Получите ответы о профессиональном развитии, смене работы и финансовых перспективах',
-          image: '/placeholder.svg?height=300&width=200',
-          price: 2500,
-          duration: '40 мин',
-          type: 'Карьера'
-        },
-        {
-          id: 3,
-          title: 'Расклад на Год',
-          shortDescription: 'Подробный прогноз на весь год по всем сферам жизни с рекомендациями по месяцам',
-          image: '/placeholder.svg?height=300&width=200',
-          price: 5000,
-          duration: '90 мин',
-          type: 'Прогноз'
-        },
-        {
-          id: 4,
-          title: 'Духовный Путь',
-          shortDescription: 'Исследование духовного развития, кармических задач и предназначения души',
-          image: '/placeholder.svg?height=300&width=200',
-          price: 3500,
-          duration: '60 мин',
-          type: 'Духовность'
-        },
-        {
-          id: 5,
-          title: 'Расклад на Здоровье',
-          shortDescription: 'Анализ энергетического состояния и рекомендации по улучшению физического здоровья',
-          image: '/placeholder.svg?height=300&width=200',
-          price: 2800,
-          duration: '45 мин',
-          type: 'Здоровье'
-        }
-      ]
+      courses: coursesData.slice(0, 4) // Show first 4 courses
     }
   },
   mounted() {
@@ -208,16 +164,16 @@ export default {
       this.resetAutoSlide()
     },
     nextSlide() {
-      this.currentSlide = (this.currentSlide + 1) % this.readings.length
+      this.currentSlide = (this.currentSlide + 1) % this.courses.length
     },
     prevSlide() {
-      this.currentSlide = this.currentSlide === 0 ? this.readings.length - 1 : this.currentSlide - 1
+      this.currentSlide = this.currentSlide === 0 ? this.courses.length - 1 : this.currentSlide - 1
     },
     getPrevIndex() {
-      return this.currentSlide === 0 ? this.readings.length - 1 : this.currentSlide - 1
+      return this.currentSlide === 0 ? this.courses.length - 1 : this.currentSlide - 1
     },
     getNextIndex() {
-      return (this.currentSlide + 1) % this.readings.length
+      return (this.currentSlide + 1) % this.courses.length
     },
     isVisible(index) {
       return index === this.currentSlide || index === this.getPrevIndex() || index === this.getNextIndex()
@@ -236,8 +192,8 @@ export default {
       this.stopAutoSlide()
       this.startAutoSlide()
     },
-    selectReading(reading) {
-      this.$router.push(`/readings/${reading.id}`)
+    selectCourse(course) {
+      this.$router.push(`/courses/${course.id}`)
     }
   }
 }
