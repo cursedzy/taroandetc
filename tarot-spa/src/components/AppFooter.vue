@@ -29,14 +29,13 @@
           <h4>Социальные сети</h4>
           <div class="social-links">
             <a href="https://t.me/taroandetc" target="_blank" class="social-link">Telegram</a>
-            <a href="#" class="social-link">Instagram</a>
-            <a href="#" class="social-link">VK</a>
+            <a href="https://www.instagram.com/taroandetc?igsh=MTV3ZDNhZ3Fxd3oyaw==" class="social-link">Instagram</a>
           </div>
         </div>
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; 2024 taro&etc. Все права защищены.</p>
+        <p>&copy; 2025 taro&etc. Все права защищены.</p>
       </div>
     </div>
   </footer>

@@ -339,7 +339,7 @@ main {
 .btn-large {
   padding: var(--space-xl) var(--space-3xl);
   font-size: var(--font-size-lg);
-  border-radius: 30px;
+  border-radius: var(--radius-lg);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -661,6 +661,7 @@ main {
   display: flex;
   gap: var(--space-3xl);
   margin-top: var(--space-3xl);
+  word-spacing: var(--space-2xlS);
 }
 
 .credential {

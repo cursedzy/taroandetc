@@ -1,10 +1,5 @@
 <template>
   <div class="course-detail-page">
-    <div class="page-header">
-      <div class="container">
-        <BreadcrumbNav :breadcrumbs="breadcrumbItems" />
-      </div>
-    </div>
     
     <div class="container" v-if="course">
       <div class="course-detail">
@@ -13,7 +8,6 @@
             <img :src="course.image" :alt="course.title" />
             <div class="price-badge">
               {{ course.price.toLocaleString() }} ₽
-              <span v-if="course.originalPrice" class="original-price-small">{{ course.originalPrice.toLocaleString() }} ₽</span>
             </div>
           </div>
           <div class="course-info">

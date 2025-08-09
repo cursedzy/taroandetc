@@ -56,7 +56,7 @@ export default {
 .error-code {
   font-size: 120px;
   font-weight: bold;
-  color: #d32f2f;
+  color: rgb(20, 13, 15);
   line-height: 1;
   margin-bottom: 20px;
   text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
@@ -92,7 +92,7 @@ export default {
 
 .suggestion-btn {
   display: inline-block;
-  background: #d32f2f;
+  background: rgb(20, 13, 15);
   color: white;
   padding: 12px 20px;
   text-decoration: none;
@@ -103,7 +103,7 @@ export default {
 }
 
 .suggestion-btn:hover {
-  background: #b71c1c;
+  background: rgb(20, 13, 15);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3);
 }

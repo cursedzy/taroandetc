@@ -2,7 +2,6 @@
   <section class="hero">
     <div class="hero-carousel">
       <div class="carousel-container">
-         Desktop 3-card layout 
         <div class="desktop-carousel" v-if="!isMobile">
           <div 
             v-for="(course, index) in courses" 
@@ -17,7 +16,6 @@
             @click="goToSlide(index)"
           >
             <div class="tarot-card" :class="{ 'flipped': index === currentSlide }">
-               Card Back 
               <div class="card-back">
                 <div class="card-back-design">
                   <div class="mystical-pattern">
@@ -39,8 +37,6 @@
                   </div>
                 </div>
               </div>
-              
-               Card Front 
               <div class="card-front">
                 <div class="card-header">
                   <h3>{{ course.title }}</h3>
@@ -50,9 +46,6 @@
                 <div class="card-image">
                   <img :src="course.image" :alt="course.title" />
                   <div class="card-overlay">
-                    <div class="card-symbol">
-                      <BookIcon :size="48" color="#dfc072" />
-                    </div>
                   </div>
                 </div>
                 
@@ -73,8 +66,6 @@
             </div>
           </div>
         </div>
-        
-         Mobile single card layout 
         <div class="mobile-carousel" v-if="isMobile">
           <div 
             class="carousel-slide" 
@@ -91,9 +82,6 @@
               <div class="card-image">
                 <img :src="course.image" :alt="course.title" />
                 <div class="card-overlay">
-                  <div class="card-symbol">
-                    <BookIcon :size="48" color="#dfc072" />
-                  </div>
                 </div>
               </div>
               
@@ -154,7 +142,6 @@ import StarIcon from './icons/StarIcon.vue'
 import MoonIcon from './icons/MoonIcon.vue'
 import EyeIcon from './icons/EyeIcon.vue'
 import MysticIcon from './icons/MysticIcon.vue'
-import BookIcon from './icons/BookIcon.vue'
 
 export default {
   name: 'HeroBanner',
@@ -164,7 +151,6 @@ export default {
     MoonIcon,
     EyeIcon,
     MysticIcon,
-    BookIcon
   },
   data() {
     return {

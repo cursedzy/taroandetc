@@ -3,28 +3,28 @@
     <div class="container">
       <div class="about-content">
         <div class="about-image">
-          <img src="./assets/placeholder.svg?height=300&width=300" alt="Обо мне" />
+          <img src="/images/aida.jpg" alt="Обо мне" />
         </div>
         <div class="about-text">
           <h2>Обо мне</h2>
           <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nulla minima veniam itaque, modi nostrum iure autem harum perferendis ipsam optio, in dolorum ut similique culpa aperiam praesentium velit? At, numquam.
+            {{ aboutInfo.description }}
           </p>
           <p>
-            Lorem ipsum dolor sit, amet consectetur adipisicing elit. Reiciendis, at consectetur libero tempora eos qui beatae quisquam facilis, maxime eius minima perspiciatis ut similique amet nobis placeat assumenda veritatis sunt?
+            {{ aboutInfo.approach }}
           </p>
           <div class="credentials">
             <div class="credential">
               <h4>Опыт</h4>
-              <span>10+ лет</span>
+              <span>{{ aboutInfo.experience }}</span>
             </div>
             <div class="credential">
               <h4>Консультаций</h4>
-              <span>1000+</span>
+              <span>{{ aboutInfo.readigsalt}}</span>
             </div>
             <div class="credential">
-              <h4>Учеников</h4>
-              <span>200+</span>
+              <h4>Клиентов</h4>
+              <span>{{ aboutInfo.clientsalt}}</span>
             </div>
           </div>
         </div>
@@ -34,8 +34,15 @@
 </template>
 
 <script>
+import { aboutData } from '../data/about.js'
+
 export default {
-  name: 'AboutSection'
+  name: 'AboutPage',
+  data() {
+    return {
+      aboutInfo: aboutData
+    }
+  }
 }
 </script>
 
