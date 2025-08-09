@@ -12,7 +12,7 @@
         <div class="about-content">
           <div class="about-image">
             <div class="image-frame">
-              <img src="/placeholder.svg?height=300&width=300" alt="Аида - создатель TAROT&etc" />
+              <img src="./public/images/placeholder.svg?height=300&width=300" alt="Аида - создатель TAROT&etc" />
               <div class="image-glow"></div>
             </div>
           </div>
