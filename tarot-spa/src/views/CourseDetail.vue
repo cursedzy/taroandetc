@@ -2,43 +2,33 @@
   <div class="course-detail-page">
     <div class="page-header">
       <div class="container">
-        <nav class="breadcrumb">
-          <router-link to="/">Главная</router-link>
-          <span>/</span>
-          <router-link to="/courses">Курсы</router-link>
-          <span>/</span>
-          <span>{{ course?.title }}</span>
-        </nav>
+        <BreadcrumbNav :breadcrumbs="breadcrumbItems" />
       </div>
     </div>
     
     <div class="container" v-if="course">
       <div class="course-detail">
         <div class="detail-header">
-          <div class="reading-image-large">
+          <div class="course-image-large">
             <img :src="course.image" :alt="course.title" />
-            <div class="price-badge">{{ course.price }} ₽</div>
+            <div class="price-badge">
+              {{ course.price.toLocaleString() }} ₽
+              <span v-if="course.originalPrice" class="original-price-small">{{ course.originalPrice.toLocaleString() }} ₽</span>
+            </div>
           </div>
-          <div class="reading-info">
+          <div class="course-info">
             <h2>{{ course.title }}</h2>
-            <p class="reading-type">{{ course.level }}</p>
-            <p class="reading-duration">Продолжительность: {{ course.duration }}</p>
-            <p class="reading-description">{{ course.fullDescription }}</p>
+            <p class="course-level-detail">{{ course.level }}</p>
+            <p class="course-duration-detail">Продолжительность: {{ course.duration }}</p>
+            <p class="course-description-detail">{{ course.fullDescription }}</p>
           </div>
         </div>
         
         <div class="detail-content">
-          <div class="detail-section">
-            <h3>Программа курса:</h3>
+          <div class="detail-section" v-for="module in course.modules" :key="module.title">
+            <h3>{{ module.title }}</h3>
             <ul class="list-styled">
-              <li v-for="item in course.program" :key="item">{{ item }}</li>
-            </ul>
-          </div>
-          
-          <div class="detail-section">
-            <h3>Что вы получите:</h3>
-            <ul class="list-styled">
-              <li v-for="benefit in course.benefits" :key="benefit">{{ benefit }}</li>
+              <li v-for="topic in module.topics" :key="topic">{{ topic }}</li>
             </ul>
           </div>
           
@@ -51,9 +41,14 @@
         </div>
         
         <div class="detail-footer">
-          <button class="btn btn-primary btn-large" @click="enrollCourse">
-            Записаться на курс за {{ course.price }} ₽
+          <button 
+            class="btn btn-primary btn-large" 
+            @click="enrollCourse"
+            :disabled="isLoading"
+          >
+            {{ isLoading ? 'Обработка...' : `Записаться на курс за ${course.price.toLocaleString()} ₽` }}
           </button>
+          <p v-if="course.note" class="course-note-detail">{{ course.note }}</p>
         </div>
       </div>
     </div>
@@ -65,12 +60,20 @@
         <router-link to="/courses" class="btn btn-primary">Вернуться к курсам</router-link>
       </div>
     </div>
+    
+    <LoaderComponent :isVisible="isLoading" />
   </div>
 </template>
 
 <script>
+import { getCourseById } from '../data/courses.js'
+import LoaderComponent from '../components/LoaderComponent.vue'
+
 export default {
   name: 'CourseDetailPage',
+  components: {
+    LoaderComponent
+  },
   props: {
     id: {
       type: String,
@@ -79,50 +82,44 @@ export default {
   },
   data() {
     return {
-      courses: [
-        {
-          id: '1',
-          title: 'Базовый курс Таро',
-          level: 'Начинающий',
-          duration: '1 месяц',
-          price: 15000,
-          image: '/placeholder.svg?height=300&width=400',
-          fullDescription: 'Идеальный курс для начинающих. Изучите основы Таро, значения карт и простые расклады. Этот курс даст вам прочную основу для дальнейшего изучения искусства Таро.',
-          program: [
-            'История и философия Таро',
-            'Структура колоды: Старшие и Младшие Арканы',
-            'Значения всех 78 карт',
-            'Основные расклады',
-            'Техники интерпретации',
-            'Этика таролога',
-            'Практические упражнения',
-            'Итоговый экзамен'
-          ],
-          benefits: [
-            'Сертификат об окончании курса',
-            'Методические материалы',
-            'Доступ к закрытой группе учеников',
-            'Поддержка преподавателя',
-            'Практические задания с проверкой'
-          ],
-          suitable: [
-            'Полным новичкам в Таро',
-            'Тем, кто хочет изучить основы',
-            'Людям, интересующимся эзотерикой',
-            'Желающим развить интуицию'
-          ]
-        }
-      ]
+      isLoading: false
     }
   },
   computed: {
     course() {
-      return this.courses.find(course => course.id === this.id)
+      return getCourseById(this.id)
+    },
+    breadcrumbItems() {
+      return [
+        { text: 'Курсы', to: '/courses' },
+        { text: this.course?.title || 'Курс' }
+      ]
     }
   },
   methods: {
-    enrollCourse() {
-      alert(`Запись на курс: ${this.course.title}`)
+    async enrollCourse() {
+      this.isLoading = true
+      
+      try {
+        // Simulate processing
+        await new Promise(resolve => setTimeout(resolve, 2000))
+        
+        const message = `Здравствуйте! Хочу записаться на курс "${this.course.title}" за ${this.course.price.toLocaleString()} ₽`
+        const encodedMessage = encodeURIComponent(message)
+        window.open(`https://t.me/taroandetc?text=${encodedMessage}`, '_blank')
+      } finally {
+        this.isLoading = false
+      }
+    }
+  },
+  watch: {
+    course: {
+      immediate: true,
+      handler(newCourse) {
+        if (newCourse) {
+          document.title = `${newCourse.title} - taro&etc`
+        }
+      }
     }
   }
 }

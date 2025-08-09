@@ -47,3 +47,139 @@ export default {
   name: 'AppFooter'
 }
 </script>
+
+<style scoped>
+.footer {
+  background: #1f1416;
+  color: #f5eace;
+  padding: 60px 0 20px;
+  position: relative;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(135deg, #dfc072 0%, #f5eace 100%);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 40px 30px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  color: #dfc072;
+  font-size: 24px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.footer-section h3::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 30%;
+  height: 2px;
+  background: #1f1416;
+}
+
+.footer-section h4 {
+  color: #f5eace;
+  font-size: 18px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.footer-section p {
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: #cccccc;
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.footer-section ul li a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #dfc072;
+  transition: width 0.3s;
+}
+
+.footer-section ul li a:hover {
+  color: #dfc072;
+}
+
+.footer-section ul li a:hover::before {
+  width: 100%;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  color: #cccccc;
+  text-decoration: none;
+  padding: 8px 12px;
+  border: 2px solid #333;
+  border-radius: 20px;
+  transition: all 0.3s;
+  font-size: 14px;
+  background: transparent;
+}
+
+.social-link:hover {
+  background: linear-gradient(135deg, #dfc072 0%, #f5eace 100%);
+  color: #1f1416;
+  border-color: #dfc072;
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #999;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .social-links {
+    justify-content: center;
+  }
+}
+</style>

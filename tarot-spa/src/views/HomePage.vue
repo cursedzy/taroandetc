@@ -16,6 +16,8 @@
                 <li>Расклад на любовь и отношения</li>
                 <li>Карьерный расклад</li>
                 <li>Расклад на год</li>
+                <li>Духовный путь</li>
+                <li>Расклад на здоровье</li>
               </ul>
             </div>
           </div>
@@ -30,10 +32,9 @@
                 <li>Базовый курс Таро</li>
                 <li>Продвинутые техники</li>
                 <li>Практические занятия</li>
+                <li>Индивидуальные лекции</li>
+                <li>Курс для друзей</li>
               </ul>
-              <router-link to="/courses" class="btn btn-gold btn-full" style="margin-top: 1rem;">
-                Посмотреть курсы
-              </router-link>
             </div>
           </div>
           
@@ -47,6 +48,8 @@
                 <li>Видео-консультации</li>
                 <li>Аудио-сессии</li>
                 <li>Письменные расклады</li>
+                <li>Гибкий график</li>
+                <li>Индивидуальный подход</li>
               </ul>
             </div>
           </div>
@@ -55,21 +58,18 @@
     </section>
     
     <AboutSection />
-    <ContactsSection />
   </div>
 </template>
 
 <script>
 import HeroBanner from '../components/HeroBanner.vue'
 import AboutSection from '../components/AboutSection.vue'
-import ContactsSection from '../components/ContactsSection.vue'
 
 export default {
   name: 'HomePage',
   components: {
     HeroBanner,
-    AboutSection,
-    ContactsSection
+    AboutSection
   }
 }
 </script>

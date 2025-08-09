@@ -60,27 +60,43 @@
         </div>
       </div>
     </section>
+    
+    <LoaderComponent :isVisible="isLoading" />
   </div>
 </template>
 
 <script>
 import { coursesData } from '../data/courses.js'
+import LoaderComponent from '../components/LoaderComponent.vue'
 
 export default {
-  name: 'CoursesPage',
+  name: 'CoursesPAge',
+  components: {
+    LoaderComponent
+  },
   data() {
     return {
-      courses: coursesData
+      courses: coursesData,
+      isLoading: false
     }
   },
   methods: {
     goToCourse(id) {
       this.$router.push(`/courses/${id}`)
     },
-    enrollCourse(course) {
-      const message = `Здравствуйте! Хочу записаться на курс "${course.title}" за ${course.price.toLocaleString()} ₽`
-      const encodedMessage = encodeURIComponent(message)
-      window.open(`https://t.me/taroandetc?text=${encodedMessage}`, '_blank')
+    async enrollCourse(course) {
+      this.isLoading = true
+      
+      try {
+        // Simulate processing
+        await new Promise(resolve => setTimeout(resolve, 1500))
+        
+        const message = `Здравствуйте! Хочу записаться на курс "${course.title}" за ${course.price.toLocaleString()} ₽`
+        const encodedMessage = encodeURIComponent(message)
+        window.open(`https://t.me/taroandetc?text=${encodedMessage}`, '_blank')
+      } finally {
+        this.isLoading = false
+      }
     }
   }
 }

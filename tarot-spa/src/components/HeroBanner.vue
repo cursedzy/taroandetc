@@ -2,7 +2,6 @@
   <section class="hero">
     <div class="hero-carousel">
       <div class="carousel-container">
-        <!-- Desktop 3-card layout -->
         <div class="desktop-carousel" v-if="!isMobile">
           <div 
             v-for="(course, index) in courses" 
@@ -17,53 +16,55 @@
             @click="goToSlide(index)"
           >
             <div class="tarot-card" :class="{ 'flipped': index === currentSlide }">
-              <!-- Card Back -->
+               Card Back 
               <div class="card-back">
-                <div class="card-back-design">
-                  <div class="mystical-pattern">
-                    <div class="center-symbol">🔮</div>
-                    <div class="corner-ornament top-left">✦</div>
-                    <div class="corner-ornament top-right">✦</div>
-                    <div class="corner-ornament bottom-left">✦</div>
-                    <div class="corner-ornament bottom-right">✦</div>
+                <div class="card-back-image">
+                  <img src="/images/tarot-card-back.png" alt="Tarot Card Back" />
+                  <div class="card-back-overlay">
+                    <div class="center-mystical-symbol">
+                      <CrystalBallIcon :size="48" color="#dfc072" />
+                    </div>
                   </div>
                 </div>
               </div>
-              
-              <!-- Card Front -->
               <div class="card-front">
-                <div class="card-header">
-                  <h3>{{ course.title }}</h3>
-                  <div class="price-tag">{{ course.price.toLocaleString() }} ₽</div>
-                </div>
-                
-                <div class="card-image">
-                  <img :src="course.image" :alt="course.title" />
-                  <div class="card-overlay">
-                    <div class="card-symbol">📚</div>
+                <div class="card-front-image">
+                  <img src="/images/tarot-card-back.png" alt="Tarot Card Front" />
+                  <div class="card-front-overlay">
+                    <div class="card-header">
+                      <h3>{{ course.title }}</h3>
+                      <div class="price-tag">{{ course.price.toLocaleString() }} ₽</div>
+                    </div>
+                    
+                    <div class="card-image">
+                      <img :src="course.image" :alt="course.title" />
+                      <div class="card-overlay">
+                        <div class="card-symbol">
+                          <BookIcon :size="32" color="#dfc072" />
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div class="card-content">
+                      <p class="card-description">{{ course.shortDescription }}</p>
+                      <div class="card-details">
+                        <span class="duration">{{ course.duration }}</span>
+                        <span class="type">{{ course.level }}</span>
+                      </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                      <button class="select-reading-btn" @click.stop="selectCourse(course)">
+                        Записаться на курс
+                      </button>
+                    </div>
                   </div>
-                </div>
-                
-                <div class="card-content">
-                  <p class="card-description">{{ course.shortDescription }}</p>
-                  <div class="card-details">
-                    <span class="duration">{{ course.duration }}</span>
-                    <span class="type">{{ course.level }}</span>
-                  </div>
-                </div>
-                
-                <div class="card-footer">
-                  <button class="select-reading-btn" @click.stop="selectCourse(course)">
-                    Записаться на курс
-                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        
-        <!-- Mobile single card layout -->
-        <div class="mobile-carousel" v-else>
+        <div class="mobile-carousel" v-if="isMobile">
           <div 
             class="carousel-slide" 
             v-for="(course, index) in courses" 
@@ -79,7 +80,9 @@
               <div class="card-image">
                 <img :src="course.image" :alt="course.title" />
                 <div class="card-overlay">
-                  <div class="card-symbol">📚</div>
+                  <div class="card-symbol">
+                    <BookIcon :size="48" color="#dfc072" />
+                  </div>
                 </div>
               </div>
               
@@ -135,9 +138,15 @@
 
 <script>
 import { coursesData } from '../data/courses.js'
+import CrystalBallIcon from './icons/CrystalBallIcon.vue'
+import BookIcon from './icons/BookIcon.vue'
 
 export default {
   name: 'HeroBanner',
+  components: {
+    CrystalBallIcon,
+    BookIcon
+  },
   data() {
     return {
       currentSlide: 0,
