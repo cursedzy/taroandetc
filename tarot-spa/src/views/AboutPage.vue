@@ -27,17 +27,23 @@
               <p class="approach-text">{{ aboutInfo.approach }}</p>
               <div class="credentials">
                 <div class="credential">
-                  <div class="credential-icon">⏱️</div>
+                  <div class="credential-icon">
+                    <StarIcon :size="35" color="#dfc072" :fill="true" />
+                  </div>
                   <h4>Опыт</h4>
                   <span>{{ aboutInfo.experience }}</span>
                 </div>
                 <div class="credential">
-                  <div class="credential-icon">🔮</div>
+                  <div class="credential-icon">
+                    <MoonIcon :size="35" color="#dfc072" :fill="true" />
+                  </div>
                   <h4>Раскладов</h4>
                   <span>{{ aboutInfo.readings }}</span>
                 </div>
                 <div class="credential">
-                  <div class="credential-icon">👥</div>
+                  <div class="credential-icon">
+                    <CrystalBallIcon :size="35" color="#dfc072"/>
+                  </div>
                   <h4>Клиентов</h4>
                   <span>{{ aboutInfo.clients.split(' ')[1] }}+</span>
                 </div>
@@ -74,7 +80,9 @@
             </div>
             
             <div class="philosophy-card">
-              <div class="philosophy-icon">🌟</div>
+              <div class="philosophy-icon">
+                <EyeIcon :size="64" color="#dfc072" />
+              </div>
               <h3>Мой подход к Таро: Рациональность, Энергии и Правда</h3>
               <div class="philosophy-text">
                 <div v-for="paragraph in aboutInfo.philosophy.split('\n\n')" :key="paragraph" class="philosophy-paragraph">
@@ -90,10 +98,20 @@
 </template>
 
 <script>
+import EyeIcon from '@/components/icons/EyeIcon.vue';
 import { aboutData } from '../data/about.js'
+import StarIcon from '@/components/icons/StarIcon.vue';
+import MoonIcon from '@/components/icons/MoonIcon.vue';
+import CrystalBallIcon from '@/components/icons/CrystalBallIcon.vue';
 
 export default {
   name: 'AboutPage',
+  components: {
+    EyeIcon,
+    StarIcon,
+    MoonIcon,
+    CrystalBallIcon
+  },
   data() {
     return {
       aboutInfo: aboutData
@@ -111,7 +129,7 @@ export default {
   display: flex;
   align-items: flex-start;
   gap: var(--space-4xl);
-  margin-bottom: var(--space-5xl);
+  margin-bottom: var(--space-xl);
 }
 
 .about-image {
@@ -127,7 +145,7 @@ export default {
 }
 
 .image-frame img {
-  width: 100%;
+  width: 350px;
   height: 350px;
   object-fit: cover;
   border-radius: var(--radius-full);

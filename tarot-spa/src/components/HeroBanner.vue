@@ -44,7 +44,7 @@
                 </div>
                 
                 <div class="card-image">
-                  <img :src="course.image" :alt="course.title" />
+                  <img :src="course.imageAlt" :alt="course.title" />
                   <div class="card-overlay">
                   </div>
                 </div>
@@ -59,7 +59,7 @@
                 
                 <div class="card-footer">
                   <button class="select-reading-btn" @click.stop="selectCourse(course)">
-                    Записаться на курс
+                    Подробнее
                   </button>
                 </div>
               </div>
@@ -80,7 +80,7 @@
               </div>
               
               <div class="card-image">
-                <img :src="course.image" :alt="course.title" />
+                <img :src="course.imageAlt" :alt="course.title" />
                 <div class="card-overlay">
                 </div>
               </div>
@@ -95,7 +95,7 @@
               
               <div class="card-footer">
                 <button class="select-reading-btn" @click="selectCourse(course)">
-                  Записаться на курс
+                  Подробнее
                 </button>
               </div>
             </div>

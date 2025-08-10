@@ -6,7 +6,8 @@ export const coursesData = [
     price: 25000,
     duration: '10 лекций по 1.5 часа',
     level: 'Начинающий',
-    image: '/images/theFool.jpg',
+    image: '/images/theFool.png',
+    imageAlt: '/images/theFoolAlt.png',
     shortDescription: 'Программа охватывает основные составляющие Таро и нацелена на получение практических навыков.',
     fullDescription: 'Программа охватывает основные составляющие Таро и нацелена на получение практических навыков. В данном тарифе упор делается на востребованные темы для раскладов: финансы, любовь, архетипы, базовая прогностика.',
     modules: [
@@ -58,7 +59,8 @@ export const coursesData = [
     price: 40000,
     duration: '10 лекций + 5 практических семинаров',
     level: 'Продвинутый',
-    image: '/images/theMage.jpg',
+    image: '/images/theMage.png',
+    imageAlt: '/images/theMageAlt.png',
     shortDescription: 'Для тех, кто уже освоил основы Таро и готов к глубинному погружению в тонкости интерпретации.',
     fullDescription: 'Этот тариф предназначен для тех, кто уже освоил основы Таро и готов к глубинному погружению в тонкости интерпретации, этические аспекты и специализированные практики. Мы выйдем за рамки стандартных значений, научимся работать с энергиями и символизмом на качественно новом уровне.',
     modules: [
@@ -122,7 +124,8 @@ export const coursesData = [
     originalPrice: 50000,
     duration: '10 лекций по 1.5 часа',
     level: 'Начинающий (для двоих)',
-    image: '/images/theLovers.jpg',
+    image: '/images/theEmpress.png',
+    imageAlt: '/images/theEmpressAlt.png',
     shortDescription: 'Данный тариф предназначен для тех, кто желает заниматься в паре со своим другом.',
     fullDescription: 'Данный тариф предназначен для тех, кто желает заниматься в паре со своим другом. Программа охватывает основные составляющие Таро и нацелена на получение практических навыков.',
     modules: [
@@ -176,7 +179,8 @@ export const coursesData = [
     additionalPrice: 2000,
     duration: '1.5 часа',
     level: 'Любой',
-    image: '/images/theMoon.jpg',
+    image: '/images/theMoon.png',
+    imageAlt: '/images/theMoonAlt.png',
     shortDescription: 'Для тех, кому необходимо восполнить пробелы в знаниях и разобраться в сложных темах.',
     fullDescription: 'Занятие на 1 выбранную вами тему, которая остается для вас затруднительной или непонятной. Формат: онлайн, дистанционно.',
     modules: [

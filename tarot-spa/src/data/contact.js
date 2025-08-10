@@ -2,7 +2,7 @@ export const contactData = {
   name: 'Аида',
   platform: 'taro&etc',
   phone: '+79253694105',
-  email: 'info@taroandetc.ru',
+  email: 'taroandetc@proton.me',
   telegram: '@taroandetc',
   telegramUrl: 'https://t.me/taroandetc',
   description: 'кубанский генератор рандомных ответов, маг, чародей, конспиролог, таролог',

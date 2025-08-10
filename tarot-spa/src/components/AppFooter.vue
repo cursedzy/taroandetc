@@ -22,7 +22,7 @@
         <div class="footer-section">
           <h4>Контакты</h4>
           <p>+79253694105</p>
-          <p>info@taroandetc.ru</p>
+          <p>taroandetc@proton.me</p>
         </div>
         
         <div class="footer-section">
@@ -35,7 +35,8 @@
       </div>
       
       <div class="footer-bottom">
-        <p>&copy; 2025 taro&etc. Все права защищены.</p>
+        <p>&copy; 2025 taro&etc. Все права защищены. 18+</p>
+        <a href="/terms.pdf" class="footer-link">Договор оферты</a>
       </div>
     </div>
   </footer>
